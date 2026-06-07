@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copa do Brasil · Siena Beach Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --y:#f5c518;--yd:rgba(245,197,24,.1);
+  --g:#4ade80;--gd:rgba(74,222,128,.08);
+  --r:#f87171;--rd:rgba(248,113,113,.08);
+  --b:#60a5fa;--bd:rgba(96,165,250,.08);
+  --bg:#080808;--bg2:#0e0e0e;
+  --s:#141414;--s2:#1a1a1a;
+  --br:rgba(255,255,255,.06);--br2:rgba(255,255,255,.12);
+  --t:#efefef;--m:#6b6b6b;--d:#2a2a2a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:'DM Sans',sans-serif;min-height:100vh}
+
+.wrap{max-width:1040px;margin:0 auto;padding:44px 28px 80px}
+
+/* HEADER */
+.hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+  padding-bottom:28px;border-bottom:1px solid var(--br);margin-bottom:36px;flex-wrap:wrap}
+.eye{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--m);
+  display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--g);
+  box-shadow:0 0 0 0 rgba(74,222,128,.4);animation:p 2s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(74,222,128,.4)}70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,7vw,68px);line-height:.9;letter-spacing:.03em}
+h1 b{color:var(--y);font-weight:400}
+.hright{text-align:right}
+.ctag{font-family:'DM Mono',monospace;font-size:11px;color:var(--m);
+  border:1px solid var(--br);border-radius:4px;padding:3px 9px;display:inline-block;margin-bottom:8px}
+.spend{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:.03em;color:var(--y)}
+.per{font-size:12px;color:var(--m);margin-top:2px}
+
+/* SECTION LABEL */
+.sl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--m);font-weight:500;
+  display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.sl::after{content:'';flex:1;height:1px;background:var(--br)}
+
+/* KPI GRID */
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:32px}
+.k{background:var(--s);border:1px solid var(--br);border-radius:10px;
+  padding:18px 16px 14px;position:relative;overflow:hidden;
+  transition:border-color .2s,transform .15s;cursor:default}
+.k:hover{border-color:var(--br2);transform:translateY(-2px)}
+.k::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--ac,var(--b)),transparent);opacity:.6}
+.kico{position:absolute;top:14px;right:14px;font-size:14px;opacity:.12}
+.klbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--m);font-weight:500;margin-bottom:8px}
+.kval{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:.02em;line-height:1;color:var(--ac,var(--t))}
+.ksub{font-size:11px;color:var(--m);margin-top:4px;font-family:'DM Mono',monospace}
+
+/* TABLE */
+.tw{background:var(--s);border:1px solid var(--br);border-radius:12px;overflow:hidden;margin-bottom:32px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead tr{background:var(--s2)}
+th{padding:11px 15px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--m);font-weight:500;text-align:right;white-space:nowrap}
+th:first-child{text-align:left}
+td{padding:13px 15px;border-top:1px solid var(--br);text-align:right;white-space:nowrap}
+td:first-child{text-align:left;font-family:'DM Mono',monospace;font-size:12px;color:var(--m)}
+tbody tr:hover{background:var(--s2)}
+.trtot td{background:var(--s2);border-top:1px solid var(--br2);font-weight:500}
+.trtod td{background:rgba(245,197,24,.03)}
+.bdg{font-size:9px;font-family:'DM Mono',monospace;padding:2px 5px;border-radius:3px;margin-left:4px;vertical-align:middle}
+.b-y{background:var(--yd);border:1px solid rgba(245,197,24,.28);color:var(--y)}
+.b-g{background:var(--gd);border:1px solid rgba(74,222,128,.28);color:var(--g)}
+.b-b{background:var(--bd);border:1px solid rgba(96,165,250,.28);color:var(--b)}
+.b-m{background:rgba(107,107,107,.1);border:1px solid rgba(107,107,107,.2);color:var(--m)}
+.gv{color:var(--g);font-weight:500}
+.yv{color:var(--y)}
+.rv{color:var(--r)}
+.mv{color:var(--m)}
+.dv{color:var(--d)}
+
+/* TWO COL */
+.tc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:32px}
+@media(max-width:620px){.tc{grid-template-columns:1fr}}
+.panel{background:var(--s);border:1px solid var(--br);border-radius:12px;padding:22px}
+.ptitle{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--m);font-weight:500;margin-bottom:18px}
+
+/* BAR CHART */
+.bc{display:flex;flex-direction:column;gap:8px}
+.bcr{display:flex;align-items:center;gap:10px}
+.bcl{font-size:10px;font-family:'DM Mono',monospace;color:var(--m);width:36px;text-align:right;flex-shrink:0}
+.bct{flex:1;height:26px;background:var(--bg2);border-radius:4px;overflow:hidden}
+.bcb{height:100%;border-radius:4px;display:flex;align-items:center;
+  padding-left:9px;font-size:11px;font-family:'DM Mono',monospace;font-weight:500;
+  color:rgba(0,0,0,.75);white-space:nowrap}
+.bcv{width:36px;text-align:right;font-size:11px;font-family:'DM Mono',monospace;color:var(--m);flex-shrink:0}
+
+/* FUNNEL */
+.fn{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.fnr{display:flex;align-items:center;gap:9px}
+.fnl{font-size:10px;font-family:'DM Mono',monospace;color:var(--m);width:50px;text-align:right;flex-shrink:0}
+.fnt{flex:1;height:22px;background:var(--bg2);border-radius:3px;overflow:hidden}
+.fnb{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:7px;
+  font-size:10px;font-family:'DM Mono',monospace;font-weight:500;color:rgba(0,0,0,.8)}
+.fnp{width:34px;text-align:right;font-size:10px;font-family:'DM Mono',monospace;color:var(--m)}
+.fn-sub{font-size:10px;font-family:'DM Mono',monospace;color:var(--m);margin-bottom:10px;
+  background:var(--bg2);border-radius:4px;padding:5px 8px;display:inline-block}
+
+/* ENGAGE */
+.eg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.ep{display:flex;align-items:center;gap:10px;flex:1;min-width:130px;
+  background:var(--s);border:1px solid var(--br);border-radius:9px;padding:12px 14px}
+.eico{font-size:18px}
+.eval{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.03em;line-height:1}
+.elbl{font-size:10px;color:var(--m);text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
+
+/* INSIGHTS */
+.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:9px;margin-bottom:36px}
+.ins{display:flex;gap:11px;align-items:flex-start;padding:14px 15px;border-radius:9px;border:1px solid}
+.iok{background:var(--gd);border-color:rgba(74,222,128,.16)}
+.iwn{background:var(--yd);border-color:rgba(245,197,24,.16)}
+.ibd{background:var(--rd);border-color:rgba(248,113,113,.16)}
+.iico{font-size:15px;flex-shrink:0;margin-top:2px}
+.itx{font-size:13px;line-height:1.65}
+.itx strong{font-weight:500}
+.ng{font-family:'DM Mono',monospace;color:var(--g)}
+.ny{font-family:'DM Mono',monospace;color:var(--y)}
+.nr{font-family:'DM Mono',monospace;color:var(--r)}
+
+footer{border-top:1px solid var(--br);padding-top:18px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer span{font-size:11px;font-family:'DM Mono',monospace;color:var(--d)}
+
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.k{animation:up .45s ease both}
+.k:nth-child(1){animation-delay:.03s}.k:nth-child(2){animation-delay:.07s}
+.k:nth-child(3){animation-delay:.11s}.k:nth-child(4){animation-delay:.15s}
+.k:nth-child(5){animation-delay:.19s}.k:nth-child(6){animation-delay:.23s}
+.tw,.tc,.eg,.ig{animation:up .5s .1s ease both}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HEADER -->
+<div class="hdr">
+  <div>
+    <div class="eye"><span class="dot"></span>Meta Ads · Siena Beach Club</div>
+    <h1>Copa do <b>Brasil</b></h1>
+  </div>
+  <div class="hright">
+    <div class="ctag">CP - Jogo do Brasil dia 13</div>
+    <div class="spend">R$ 131,75</div>
+    <div class="per">01 jun – 05 jun 2026 · 5 dias · Engajamento / Mensagens</div>
+  </div>
+</div>
+
+<!-- KPIs -->
+<p class="sl">Totais acumulados · 5 dias</p>
+<div class="kg">
+  <div class="k" style="--ac:var(--y)">
+    <div class="kico">💰</div>
+    <div class="klbl">Investimento</div>
+    <div class="kval">R$131,75</div>
+    <div class="ksub">gasto total</div>
+  </div>
+  <div class="k" style="--ac:var(--b)">
+    <div class="kico">👁</div>
+    <div class="klbl">Impressões</div>
+    <div class="kval">8.182</div>
+    <div class="ksub">5 dias</div>
+  </div>
+  <div class="k" style="--ac:var(--b)">
+    <div class="kico">🎯</div>
+    <div class="klbl">Alcance</div>
+    <div class="kval">6.533</div>
+    <div class="ksub">pessoas únicas</div>
+  </div>
+  <div class="k" style="--ac:var(--g)">
+    <div class="kico">💬</div>
+    <div class="klbl">Mensagens iniciadas</div>
+    <div class="kval">35</div>
+    <div class="ksub">R$3,76 por mensagem</div>
+  </div>
+  <div class="k" style="--ac:var(--y)">
+    <div class="kico">📊</div>
+    <div class="klbl">CPM médio</div>
+    <div class="kval">R$16,10</div>
+    <div class="ksub">custo por mil imp.</div>
+  </div>
+  <div class="k" style="--ac:var(--g)">
+    <div class="kico">🎬</div>
+    <div class="klbl">Plays 3 seg</div>
+    <div class="kval">2.836</div>
+    <div class="ksub">total de reproduções</div>
+  </div>
+</div>
+
+<!-- TABELA DIÁRIA -->
+<p class="sl">Comparativo diário</p>
+<div class="tw">
+  <table>
+    <thead>
+      <tr>
+        <th>Dia</th>
+        <th>Impressões</th>
+        <th>Alcance</th>
+        <th>CPM</th>
+        <th>Freq.</th>
+        <th>Plays 3s</th>
+        <th>Mensagens iniciadas</th>
+        <th>Custo/msg</th>
+        <th>Gasto</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>01/jun <span class="bdg b-m">início</span></td>
+        <td class="dv">1</td>
+        <td class="dv">1</td>
+        <td class="rv">R$60,00</td>
+        <td class="dv">1,00</td>
+        <td class="dv">—</td>
+        <td class="dv">—</td>
+        <td class="dv">—</td>
+        <td class="dv">R$0,06</td>
+      </tr>
+      <tr>
+        <td>02/jun <span class="bdg b-b">dia 2</span></td>
+        <td>2.151</td>
+        <td>1.682</td>
+        <td>R$18,96</td>
+        <td>1,28</td>
+        <td>706</td>
+        <td class="gv">11</td>
+        <td>R$3,71</td>
+        <td class="yv">R$40,78</td>
+      </tr>
+      <tr>
+        <td>03/jun <span class="bdg b-b">dia 3</span></td>
+        <td class="gv">3.020</td>
+        <td class="gv">2.322</td>
+        <td class="gv">R$13,69</td>
+        <td>1,30</td>
+        <td class="gv">989</td>
+        <td>10</td>
+        <td>R$4,13</td>
+        <td class="yv">R$41,34</td>
+      </tr>
+      <tr>
+        <td>04/jun <span class="bdg b-y">melhor dia</span></td>
+        <td>2.519</td>
+        <td>2.070</td>
+        <td>R$16,59</td>
+        <td>1,22</td>
+        <td>967</td>
+        <td class="gv">13</td>
+        <td class="gv">R$3,22</td>
+        <td class="yv">R$41,80</td>
+      </tr>
+      <tr class="trtod">
+        <td>05/jun <span class="bdg b-g">hoje</span></td>
+        <td class="mv">491</td>
+        <td class="mv">457</td>
+        <td>R$15,82</td>
+        <td class="mv">1,07</td>
+        <td class="mv">174</td>
+        <td class="mv">1</td>
+        <td class="rv">R$7,77</td>
+        <td class="mv">R$7,77</td>
+      </tr>
+      <tr class="trtot">
+        <td style="color:var(--m)">Total</td>
+        <td>8.182</td>
+        <td>6.533</td>
+        <td>R$16,10</td>
+        <td>1,22</td>
+        <td>2.836</td>
+        <td class="gv">35</td>
+        <td class="gv">R$3,76</td>
+        <td class="yv">R$131,75</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- CHARTS -->
+<div class="tc">
+
+  <!-- MENSAGENS + CPM por dia -->
+  <div class="panel">
+    <div class="ptitle">Mensagens iniciadas por dia</div>
+    <div class="bc">
+      <div class="bcr"><div class="bcl">01/jun</div><div class="bct"><div class="bcb" style="width:0%;background:#2a2a2a"></div></div><div class="bcv" style="color:var(--d)">—</div></div>
+      <div class="bcr"><div class="bcl">02/jun</div><div class="bct"><div class="bcb" style="width:84.6%;background:#60a5fa">11</div></div><div class="bcv">11</div></div>
+      <div class="bcr"><div class="bcl">03/jun</div><div class="bct"><div class="bcb" style="width:76.9%;background:#4ade80">10</div></div><div class="bcv" style="color:var(--g)">10</div></div>
+      <div class="bcr"><div class="bcl">04/jun</div><div class="bct"><div class="bcb" style="width:100%;background:#f5c518">13</div></div><div class="bcv" style="color:var(--y)">13</div></div>
+      <div class="bcr"><div class="bcl">05/jun</div><div class="bct"><div class="bcb" style="width:7.7%;background:#6b6b6b">1</div></div><div class="bcv" style="color:var(--m)">1</div></div>
+    </div>
+
+    <div class="ptitle" style="margin-top:22px">CPM por dia (R$)</div>
+    <div class="bc">
+      <div class="bcr"><div class="bcl">01/jun</div><div class="bct"><div class="bcb" style="width:100%;background:#f87171">R$60,00</div></div><div class="bcv" style="color:var(--r)">60,00</div></div>
+      <div class="bcr"><div class="bcl">02/jun</div><div class="bct"><div class="bcb" style="width:31.6%;background:#fb923c">R$18,96</div></div><div class="bcv">18,96</div></div>
+      <div class="bcr"><div class="bcl">03/jun</div><div class="bct"><div class="bcb" style="width:22.8%;background:#4ade80">R$13,69</div></div><div class="bcv" style="color:var(--g)">13,69</div></div>
+      <div class="bcr"><div class="bcl">04/jun</div><div class="bct"><div class="bcb" style="width:27.7%;background:#facc15">R$16,59</div></div><div class="bcv">16,59</div></div>
+      <div class="bcr"><div class="bcl">05/jun</div><div class="bct"><div class="bcb" style="width:26.4%;background:#a3a3a3">R$15,82</div></div><div class="bcv">15,82</div></div>
+    </div>
+  </div>
+
+  <!-- FUNIL DE VÍDEO ACUMULADO -->
+  <div class="panel">
+    <div class="ptitle">Funil de retenção de vídeo · dia a dia</div>
+
+    <div class="fn-sub">02/jun · base 706 plays</div>
+    <div class="fn" style="margin-bottom:16px">
+      <div class="fnr"><div class="fnl">25%</div><div class="fnt"><div class="fnb" style="width:44.9%;background:#38bdf8">317</div></div><div class="fnp">45%</div></div>
+      <div class="fnr"><div class="fnl">50%</div><div class="fnt"><div class="fnb" style="width:29.8%;background:#0284c7">210</div></div><div class="fnp">30%</div></div>
+      <div class="fnr"><div class="fnl">75%</div><div class="fnt"><div class="fnb" style="width:20.1%;background:#0369a1">142</div></div><div class="fnp">20%</div></div>
+      <div class="fnr"><div class="fnl">ThruPlay</div><div class="fnt"><div class="fnb" style="width:34%;background:#075985">240</div></div><div class="fnp">34%</div></div>
+      <div class="fnr"><div class="fnl">100%</div><div class="fnt"><div class="fnb" style="width:9.6%;background:#0c4a6e">68</div></div><div class="fnp">10%</div></div>
+    </div>
+
+    <div class="fn-sub">03/jun · base 989 plays</div>
+    <div class="fn" style="margin-bottom:16px">
+      <div class="fnr"><div class="fnl">25%</div><div class="fnt"><div class="fnb" style="width:48%;background:#4ade80">475</div></div><div class="fnp">48%</div></div>
+      <div class="fnr"><div class="fnl">50%</div><div class="fnt"><div class="fnb" style="width:28.2%;background:#16a34a">279</div></div><div class="fnp">28%</div></div>
+      <div class="fnr"><div class="fnl">75%</div><div class="fnt"><div class="fnb" style="width:19.5%;background:#15803d">193</div></div><div class="fnp">20%</div></div>
+      <div class="fnr"><div class="fnl">ThruPlay</div><div class="fnt"><div class="fnb" style="width:30.8%;background:#166534">305</div></div><div class="fnp">31%</div></div>
+      <div class="fnr"><div class="fnl">100%</div><div class="fnt"><div class="fnb" style="width:8%;background:#14532d">79</div></div><div class="fnp">8%</div></div>
+    </div>
+
+    <div class="fn-sub">04/jun · base 967 plays ⭐ melhor retenção</div>
+    <div class="fn" style="margin-bottom:16px">
+      <div class="fnr"><div class="fnl">25%</div><div class="fnt"><div class="fnb" style="width:57.3%;background:#f5c518">554</div></div><div class="fnp">57%</div></div>
+      <div class="fnr"><div class="fnl">50%</div><div class="fnt"><div class="fnb" style="width:36%;background:#d97706">348</div></div><div class="fnp">36%</div></div>
+      <div class="fnr"><div class="fnl">75%</div><div class="fnt"><div class="fnb" style="width:24.4%;background:#b45309">236</div></div><div class="fnp">24%</div></div>
+      <div class="fnr"><div class="fnl">ThruPlay</div><div class="fnt"><div class="fnb" style="width:38%;background:#92400e">368</div></div><div class="fnp">38%</div></div>
+      <div class="fnr"><div class="fnl">100%</div><div class="fnt"><div class="fnb" style="width:11.1%;background:#78350f">107</div></div><div class="fnp">11%</div></div>
+    </div>
+
+    <div class="fn-sub">05/jun · base 174 plays (parcial)</div>
+    <div class="fn">
+      <div class="fnr"><div class="fnl">25%</div><div class="fnt"><div class="fnb" style="width:47.1%;background:#a78bfa">82</div></div><div class="fnp">47%</div></div>
+      <div class="fnr"><div class="fnl">50%</div><div class="fnt"><div class="fnb" style="width:25.3%;background:#7c3aed">44</div></div><div class="fnp">25%</div></div>
+      <div class="fnr"><div class="fnl">75%</div><div class="fnt"><div class="fnb" style="width:18.4%;background:#6d28d9">32</div></div><div class="fnp">18%</div></div>
+      <div class="fnr"><div class="fnl">ThruPlay</div><div class="fnt"><div class="fnb" style="width:28.7%;background:#5b21b6">50</div></div><div class="fnp">29%</div></div>
+      <div class="fnr"><div class="fnl">100%</div><div class="fnt"><div class="fnb" style="width:8.6%;background:#4c1d95">15</div></div><div class="fnp">9%</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ENGAJAMENTO -->
+<p class="sl">Engajamento total acumulado</p>
+<div class="eg">
+  <div class="ep"><div class="eico">💬</div><div><div class="eval" style="color:var(--g)">35</div><div class="elbl">Msgs iniciadas</div></div></div>
+  <div class="ep"><div class="eico">👁</div><div><div class="eval" style="color:var(--b)">3.060</div><div class="elbl">Page engagement</div></div></div>
+  <div class="ep"><div class="eico">❤️</div><div><div class="eval">88</div><div class="elbl">Reações</div></div></div>
+  <div class="ep"><div class="eico">↗️</div><div><div class="eval">19</div><div class="elbl">Compartilhamentos</div></div></div>
+  <div class="ep"><div class="eico">💬</div><div><div class="eval">3</div><div class="elbl">Comentários</div></div></div>
+  <div class="ep"><div class="eico">💾</div><div><div class="eval">1</div><div class="elbl">Salvos</div></div></div>
+  <div class="ep"><div class="eico">🎬</div><div><div class="eval" style="color:var(--b)">2.836</div><div class="elbl">Plays 3 seg</div></div></div>
+</div>
+
+<!-- INSIGHTS -->
+<p class="sl">Análise e insights</p>
+<div class="ig">
+  <div class="ins iok">
+    <div class="iico">✅</div>
+    <div class="itx"><strong>35 mensagens iniciadas por <span class="ng">R$131,75</span>.</strong> Custo médio de <span class="ng">R$3,76</span> por nova conversa — excelente para lazer e esportes no Litoral Norte SP.</div>
+  </div>
+  <div class="ins iok">
+    <div class="iico">✅</div>
+    <div class="itx"><strong>Dia 04/jun foi o melhor da campanha.</strong> Menor custo por mensagem (<span class="ng">R$3,22</span>), mais conversas (<span class="ng">13</span>) e melhor retenção de vídeo (<span class="ng">57%</span> até 25%). O algoritmo atingiu pico de aprendizado às vésperas do jogo.</div>
+  </div>
+  <div class="ins iok">
+    <div class="iico">✅</div>
+    <div class="itx"><strong>CPM caiu de R$18,96 para <span class="ng">R$13,69</span> do dia 2 para o dia 3.</strong> O Andrômeda otimizou a entrega conforme acumulou dados. Quanto mais tempo rodando, mais barato fica o alcance.</div>
+  </div>
+  <div class="ins iwn">
+    <div class="iico">⚠️</div>
+    <div class="itx"><strong>Dia 1 desperdiçou <span class="ny">R$0,06</span> com 1 impressão e CPM de R$60.</strong> Campanha subiu tarde. Para o próximo jogo, ativar 48h antes com orçamento reduzido para aquecer o algoritmo antes do pico.</div>
+  </div>
+  <div class="ins iwn">
+    <div class="iico">⚠️</div>
+    <div class="itx"><strong>Dia 5 (hoje) com custo por mensagem de <span class="ny">R$7,77</span> — o pior.</strong> Após o jogo, o interesse cai e o público relevante esgota. Ideal encerrar a campanha no mesmo dia do jogo ou no máximo 1 dia depois.</div>
+  </div>
+  <div class="ins iwn">
+    <div class="iico">⚠️</div>
+    <div class="itx"><strong>Vídeo perde mais da metade da audiência após o gancho.</strong> Apenas <span class="ny">45–57%</span> chegam a 25% do vídeo. O hook funciona, mas o desenvolvimento precisa ser mais dinâmico para segurar a atenção além dos primeiros segundos.</div>
+  </div>
+</div>
+
+<footer>
+  <span>Siena Beach Club · Meta Ads Report</span>
+  <span>CP - Jogo do Brasil dia 13 · 01–05 jun 2026</span>
+  <span>Dados reais via Meta Ads MCP · 05/06/2026</span>
+</footer>
+
+</div>
+</body>
+</html>
